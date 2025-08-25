@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Loja de Roupas —  (Demo)</title>
+  <link rel="stylesheet" href="./src/css/styles.css">
+
+</head>
+<body>
+  <header>
+    <div class="container top" role="navigation" aria-label="Topo">
+      <div class="brand" aria-label="Marca">
+        <div class="logo" aria-hidden="true"></div>
+        <h1>ModaNova</h1>
+      </div>
+      <div class="searchbar" role="search">
+        <input id="search" type="search" placeholder="Buscar por camisetas, calças, jaquetas..." autocomplete="off" aria-label="Buscar produtos"/>
+        <div id="suggestions" class="search-suggestions" role="listbox" aria-label="Sugestões de busca"></div>
+      </div>
+      <div class="actions">
+        <button id="open-size-guide" class="btn secondary" aria-haspopup="dialog">Guia de Tamanhos</button>
+        <button id="cart-btn" class="icon-btn" aria-label="Abrir carrinho">
+          🛒<span id="cart-badge" class="badge" style="display:none">0</span>
+        </button>
+      </div>
+    </div>
+    <div class="container" style="padding-bottom:.8rem">
+      <nav aria-label="Categorias">
+        <button class="chip active" data-cat="todos">Todos</button>
+        <button class="chip" data-cat="masculino">Masculino</button>
+        <button class="chip" data-cat="feminino">Feminino</button>
+        <button class="chip" data-cat="infantil">Infantil</button>
+        <button class="chip" data-cat="acessorios">Acessórios</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO / BANNER -->
+    <section class="hero" aria-label="Destaques">
+      <div class="banner">
+        <div class="banner-inner">
+          <div class="copy">
+            <div class="eyebrow">Lançamento</div>
+            <h2>Nova coleção Neon Core</h2>
+            <p>Peças leves com cores vibrantes e sustentáveis. Frete grátis em pedidos acima de R$ 199.</p>
+            <div class="promo-strip" aria-label="Ofertas">
+              <div class="promo">10% OFF no PIX</div>
+              <div class="promo">Troca grátis em 30 dias</div>
+              <div class="promo">Devolução sem burocracia</div>
+            </div>
+          </div>
+          <div class="visual">
+            <div class="blob" aria-hidden="true"></div>
+            <div class="mannequin" aria-hidden="true">
+              <!-- Simple mannequin SVG -->
+              <svg viewBox="0 0 200 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="g" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0" stop-color="#2dd4bf"/>
+                    <stop offset="1" stop-color="#7c5cff"/>
+                  </linearGradient>
+                </defs>
+                <ellipse cx="100" cy="60" rx="35" ry="40" fill="#1f2a44"/>
+                <path d="M60 105 Q100 80 140 105 L150 180 Q100 210 50 180 Z" fill="url(#g)"/>
+                <rect x="95" y="180" width="10" height="70" rx="4" fill="#2a3550"/>
+                <rect x="85" y="245" width="30" height="12" rx="6" fill="#2a3550"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside class="panel">
+        <h3>Filtros</h3>
+        <div class="filter-group">
+          <label>Preço (R$)</label>
+          <div class="range">
+            <input id="minPrice" type="number" min="0" value="0" aria-label="Preço mínimo"/>
+            <span>—</span>
+            <input id="maxPrice" type="number" min="0" value="999" aria-label="Preço máximo"/>
+            <button id="applyPrice" class="btn secondary">Aplicar</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <label>Tamanhos</label>
+          <div id="sizeFilters" class="chips"></div>
+        </div>
+        <div class="filter-group">
+          <label>Cores</label>
+          <div id="colorFilters" class="swatches"></div>
+        </div>
+        <div class="filter-group">
+          <label>Estilo</label>
+          <div class="chips">
+            <button class="chip" data-style="casual">Casual</button>
+            <button class="chip" data-style="esportivo">Esportivo</button>
+            <button class="chip" data-style="social">Social</button>
+          </div>
+        </div>
+        <button id="clearFilters" class="btn secondary" style="width:100%">Limpar filtros</button>
+      </aside>
+    </section>
+
+    <!-- GRID: Filters + Catalog -->
+    <section class="grid" aria-label="Catálogo">
+      <div class="panel" aria-live="polite">
+        <h3>Resultados</h3>
+        <p id="resultCount">—</p>
+      </div>
+      <div>
+        <div id="catalog" class="catalog" aria-label="Lista de produtos"></div>
+      </div>
+    </section>
+
+    <!-- LOOKBOOK / INSPIRAÇÕES -->
+    <section aria-label="Lookbook e Inspirações">
+      <h3 style="margin-top:2rem">Lookbook: Combine e arrase</h3>
+      <div class="lookbook">
+        <article class="look" tabindex="0">
+          <div class="img">
+            <svg viewBox="0 0 600 380" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="600" height="380" rx="24" fill="#0e1528"/>
+              <circle cx="150" cy="180" r="90" fill="#7c5cff" opacity=".5"/>
+              <rect x="250" y="120" width="240" height="140" rx="20" fill="#22d3ee" opacity=".5"/>
+            </svg>
+          </div>
+          <div class="copy">
+            <strong>Neon Street</strong>
+            <p>Camiseta oversized + calça cargo + tênis chunky. Acessórios em prata para fechar o visual.</p>
+          </div>
+        </article>
+        <article class="look" tabindex="0">
+          <div class="img">
+            <svg viewBox="0 0 600 380" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="600" height="380" rx="24" fill="#0e1528"/>
+              <circle cx="430" cy="180" r="90" fill="#22d3ee" opacity=".5"/>
+              <rect x="110" y="120" width="240" height="140" rx="20" fill="#7c5cff" opacity=".5"/>
+            </svg>
+          </div>
+          <div class="copy">
+            <strong>Soft Office</strong>
+            <p>Camisa branca + blazer leve + calça de alfaiataria. Minimalista, confortável e elegante.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- CART DRAWER -->
+  <aside id="cart" class="drawer" aria-label="Carrinho" aria-hidden="true">
+    <header class="top container" style="padding:.8rem 1rem">
+      <strong>Seu carrinho</strong>
+      <button id="close-cart" class="btn secondary">Fechar</button>
+    </header>
+    <div class="content">
+      <div id="cartItems"></div>
+      <div class="frete">
+        <input id="cep" placeholder="Calcular frete (CEP)" inputmode="numeric" minlength="8" maxlength="9" aria-label="CEP"/>
+        <button id="calcFrete" class="btn secondary">Calcular</button>
+      </div>
+      <div id="freteInfo" class="totals"></div>
+      <div class="totals">
+        <div style="display:flex; justify-content:space-between; margin:.3rem 0"><span>Subtotal</span><strong id="subtotal">R$ 0,00</strong></div>
+        <div style="display:flex; justify-content:space-between; margin:.3rem 0"><span>Frete</span><strong id="frete">—</strong></div>
+        <div style="display:flex; justify-content:space-between; margin:.6rem 0; font-size:1.1rem"><span>Total</span><strong id="total">R$ 0,00</strong></div>
+        <button id="checkout" class="btn" style="width:100%">Finalizar compra</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- PRODUCT MODAL -->
+  <div id="productModal" class="modal" role="dialog" aria-modal="true" aria-label="Detalhes do produto">
+    <div class="window">
+      <header>
+        <strong id="modalTitle">Produto</strong>
+        <button id="closeModal" class="btn secondary">Fechar</button>
+      </header>
+      <div class="body">
+        <div class="viewer" aria-label="Visualização do produto">
+          <div id="zoomable" class="zoomable" style="background-image:url('');"></div>
+          <div class="controls">
+            <button id="mode-photo">Foto</button>
+            <button id="mode-360">360°</button>
+          </div>
+          <div id="rotator" class="rotator" hidden>
+            <!-- Simple 360: drag to rotate jacket silhouette -->
+            <svg id="rotSvg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="coat" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#1b2550"/>
+                  <stop offset="1" stop-color="#243466"/>
+                </linearGradient>
+              </defs>
+              <g id="rotGroup" transform="rotate(0,150,150)">
+                <path d="M100 70 Q150 40 200 70 L220 220 Q150 260 80 220 Z" fill="url(#coat)" stroke="#2c3a70"/>
+                <rect x="145" y="220" width="10" height="35" rx="4" fill="#1f2a44"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <h3 id="modalName"></h3>
+          <p id="modalDesc" style="color:#cfe3ff"></p>
+          <p><strong id="modalPrice"></strong></p>
+          <div class="sizes" id="modalSizes"></div>
+          <div class="swatches" id="modalColors"></div>
+          <div class="actions" style="margin-top:1rem">
+            <button id="modalAdd" class="btn">Adicionar ao carrinho</button>
+          </div>
+          <hr style="border-color:#1c2740; margin:1rem 0"/>
+          <h4>Sugestões: combine com…</h4>
+          <div id="related" class="catalog" style="grid-template-columns:repeat(6,1fr)"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIZE GUIDE MODAL -->
+  <div id="sizeGuide" class="modal" role="dialog" aria-modal="true" aria-label="Guia de Tamanhos">
+    <div class="window">
+      <header>
+        <strong>Guia de Tamanhos</strong>
+        <button id="closeGuide" class="btn secondary">Fechar</button>
+      </header>
+      <div class="body">
+        <div class="guide">
+          <h4>Como medir o corpo</h4>
+          <ul>
+            <li><strong>Peito:</strong> contorne a fita pela parte mais larga.</li>
+            <li><strong>Cintura:</strong> meça na altura do umbigo, sem apertar.</li>
+            <li><strong>Quadril:</strong> pela parte mais larga dos quadris.</li>
+          </ul>
+          <table aria-label="Tabela de medidas">
+            <thead><tr><th>Tamanho</th><th>Peito (cm)</th><th>Cintura (cm)</th><th>Quadril (cm)</th></tr></thead>
+            <tbody>
+              <tr><td>PP</td><td>82–86</td><td>66–70</td><td>86–90</td></tr>
+              <tr><td>P</td><td>87–92</td><td>71–76</td><td>91–96</td></tr>
+              <tr><td>M</td><td>93–98</td><td>77–82</td><td>97–102</td></tr>
+              <tr><td>G</td><td>99–106</td><td>83–90</td><td>103–110</td></tr>
+              <tr><td>GG</td><td>107–114</td><td>91–98</td><td>111–118</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="guide">
+          <h4>Dicas rápidas</h4>
+          <ul>
+            <li>Se estiver entre dois tamanhos, prefira o maior para peças justas.</li>
+            <li>Verifique a composição do tecido e instruções de lavagem.</li>
+            <li>Considere sua altura para o comprimento das calças.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT SHEET (1 página) -->
+  <div id="checkoutSheet" class="sheet" role="dialog" aria-modal="true" aria-label="Checkout">
+    <div class="wrap container">
+      <section>
+        <h3>Dados de entrega</h3>
+        <div class="field"><input id="nome" placeholder="Nome completo"></div>
+        <div class="field"><input id="email" placeholder="E-mail"></div>
+        <div class="field"><input id="endereco" placeholder="Endereço"></div>
+        <div class="field"><input id="cidade" placeholder="Cidade"><input id="uf" placeholder="UF" maxlength="2"></div>
+        <div class="field"><input id="cepCheckout" placeholder="CEP"></div>
+      </section>
+      <section>
+        <h3>Pagamento</h3>
+        <div class="field">
+          <select id="pagamento">
+            <option value="pix">PIX (10% off)</option>
+            <option value="cartao">Cartão de Crédito</option>
+            <option value="boleto">Boleto</option>
+            <option value="paypal">PayPal</option>
+          </select>
+        </div>
+        <div id="cartResume"></div>
+        <button id="finalizar" class="btn" style="width:100%; margin-top:1rem">Confirmar pedido</button>
+        <button id="fecharCheckout" class="btn secondary" style="width:100%; margin-top:.5rem">Cancelar</button>
+      </section>
+    </div>
+  </div>
+
+  <footer class="container">© 2025 ModaNova — Todos os direitos reservados</footer>
+
+  <script src="./src/js/script.js"></script>
+  
+  </script>
+</body>
+</html>
